@@ -276,11 +276,39 @@ or more times.</p>
 <p>A list of strings. <em>Optional</em>. If this field exists, at least one of the named
 <a href="#capability">capabilities</a> must be declared to use this instruction.</p>
 </dd>
+<dt class="hdlist1"><code>extensions</code></dt>
+<dd>
+<p>A list of strings. <em>Optional</em>.
+The names of extensions that enable this instruction.
+If absent, the instruction is always enabled.</p>
+</dd>
 <dt class="hdlist1"><code>aliases</code></dt>
 <dd>
 <p>A list of strings. <em>Optional</em>. If this field exists, each string is
 an alternative name for this instruction.
 Each name must appear exactly once and must not be equal to <code>opname</code>.</p>
+</dd>
+<dt class="hdlist1"><code>version</code></dt>
+<dd>
+<p>A string of the form <code>&lt;major_version&gt;.&lt;minor_version&gt;</code> or <code>None</code>.
+This field is required.
+It specifies the first version of SPIR-V that this instruction can be used
+without an extension.
+If the field is <code>None</code>, this instruction can only be used with an
+enabling extension.</p>
+</dd>
+<dt class="hdlist1"><code>lastVersion</code></dt>
+<dd>
+<p>A string of the form <code>&lt;major_version&gt;.&lt;minor_version&gt;</code> or <code>None</code>. <em>Optional</em>.
+If this field exists, it specifies the last version this instruction can
+be used (without an extension).
+This is added after an instruction is removed following a deprecation period.</p>
+</dd>
+<dt class="hdlist1"><code>provisional</code></dt>
+<dd>
+<p>A boolean. <em>Optional</em>.
+If this field exists and is <code>true</code>, it indicates the instruction has been
+released provisionally and may change before final release.</p>
 </dd>
 </dl>
 </div>
@@ -406,6 +434,11 @@ Must be unique in all <code>value</code> in the <a href="#operand-kind">operand 
 <p>A list of strings. <em>Optional</em>. If this field exists, at least one of the named
 <a href="#capability">capabilities</a> must be declared to use this bitflag.</p>
 </dd>
+<dt class="hdlist1"><code>extensions</code></dt>
+<dd>
+<p>A list of strings. <em>Optional</em>. The names of extensions that enable this
+bitflag.  If absent, the bitflag is always enabled.</p>
+</dd>
 <dt class="hdlist1"><code>parameters</code></dt>
 <dd>
 <p>A list of objects. <em>Optional</em>. Each object describes a logical parameter
@@ -424,6 +457,28 @@ for this bitflag:</p>
 <p>A list of strings. <em>Optional</em>. If this field exists, each string is
 an alternative name for this bitflag.
 Each name must appear exactly once and must not be equal to <code>enumerant</code>.</p>
+</dd>
+<dt class="hdlist1"><code>version</code></dt>
+<dd>
+<p>A string of the form <code>&lt;major_version&gt;.&lt;minor_version&gt;</code> or <code>None</code>.
+This field is required.
+It specifies the first version of SPIR-V that this enum can be used
+without an extension.
+If the field is <code>None</code>, this enum can only be used with an
+enabling extension.</p>
+</dd>
+<dt class="hdlist1"><code>lastVersion</code></dt>
+<dd>
+<p>A string of the form <code>&lt;major_version&gt;.&lt;minor_version&gt;</code> or <code>None</code>. <em>Optional</em>.
+If this field exists, it specifies the last version this enum can
+be used (without an extension).
+This is added after an enum is removed following a deprecation period.</p>
+</dd>
+<dt class="hdlist1"><code>provisional</code></dt>
+<dd>
+<p>A boolean. <em>Optional</em>.
+If this field exists and is <code>true</code>, it indicates the enum has been
+released provisionally and may change before final release.</p>
 </dd>
 </dl>
 </div>
@@ -502,6 +557,28 @@ for this enumerant:</p>
 <p>A list of strings. <em>Optional</em>. If this field exists, each string is
 an alternative name for this enumerant.
 Each name must appear exactly once  and must not be equal to <code>enumerant</code>.</p>
+</dd>
+<dt class="hdlist1"><code>version</code></dt>
+<dd>
+<p>A string of the form <code>&lt;major_version&gt;.&lt;minor_version&gt;</code> or <code>None</code>.
+This field is required.
+It specifies the first version of SPIR-V that this enum can be used
+without an extension.
+If the field is <code>None</code>, this enum can only be used with an
+enabling extension.</p>
+</dd>
+<dt class="hdlist1"><code>lastVersion</code></dt>
+<dd>
+<p>A string of the form <code>&lt;major_version&gt;.&lt;minor_version&gt;</code> or <code>None</code>. <em>Optional</em>.
+If this field exists, it specifies the last version this enum can
+be used (without an extension).
+This is added after an enum is removed following a deprecation period.</p>
+</dd>
+<dt class="hdlist1"><code>provisional</code></dt>
+<dd>
+<p>A boolean. <em>Optional</em>.
+If this field exists and is <code>true</code>, it indicates the enum has been
+released provisionally and may change before final release.</p>
 </dd>
 </dl>
 </div>
@@ -616,11 +693,6 @@ kind.</p>
 for an example of how this grammar can be used.</p>
 </div>
 </div>
-</div>
-</div>
-<div id="footer">
-<div id="footer-text">
-Last updated 2026-07-15 13:47:15 -0400
 </div>
 </div>
 </body>
